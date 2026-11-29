@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ 
+  <title>Tutor Time Dashboard</title>
+</head>
+ 
+<body>
+  <header class="dashboard-header">
+    <h1>Tutor Time</h1>
+ 
+    <nav class="dashboard-nav" role="tablist" aria-label="Dashboard sections">
+      <button type="button" class="hub-tab active" data-tab="buddies"
+              role="tab" aria-selected="true">
+        <i class="fas fa-user-friends"></i> Study Buddies
+      </button>
+      <button type="button" class="hub-tab" data-tab="groups"
+              role="tab" aria-selected="false">
+        <i class="fas fa-users"></i> Study Groups
+      </button>
+      <button type="button" class="hub-tab" data-tab="requests"
+              role="tab" aria-selected="false">
+        <i class="fas fa-inbox"></i> Requests
+        <span id="requestsBadge" class="tab-badge" hidden></span>
+      </button>
+      <button type="button" class="hub-tab" data-tab="tutoring"
+              role="tab" aria-selected="false">
+        <i class="fas fa-chalkboard-teacher"></i> Request a Tutor
+      </button>
+ 
+      <button type="button" class="hub-tab" id="facultyTab" data-tab="faculty"
+              role="tab" aria-selected="false" hidden>
+        <i class="fas fa-user-tie"></i> Faculty View
+      </button>
+      <button type="button" class="hub-tab" id="logoutButton">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </nav>
+  </header>
+ 
+  <main class="dashboard-layout">
+ 
+    <!-- Student profile card -->
+     <section class="profile-card">
+      <div class="profile-image">
+        <label for="dashboardPhotoInput" class="profile-photo-tap"
+               title="Change profile picture">
+          <img id="profileImage" src="profile.jpg" alt="Profile picture">
+          <span class="photo-edit-badge"><i class="fas fa-camera"></i></span>
+        </label>
+        <input type="file" id="dashboardPhotoInput" accept="image/*" hidden>
+        <p id="dashboardPhotoMessage" class="photo-message" role="status"></p>
+      </div>
+ 
+      <div class="profile-info">
+        <h2 id="profileName">Loading...</h2>
+        <p class="sport" id="profileSport">Loading...</p>
+ 
+        <p id="profileStudyBuddyStatus" class="study-buddy-status" hidden>
+          <i class="fas fa-user-group"></i>
+          Open to Study Buddies
+        </p>
+ 
+        <div class="profile-details">
+          <p>
+            <i class="fas fa-graduation-cap"></i>
+            <span id="profileYear">Loading...</span>
+          </p>
+ 
+          <p>
+            <i class="fas fa-book"></i>
+            <span id="profileMajor">Loading...</span>
+          </p>
+ 
+          <a href="edit-profile.html">Edit Profile</a>
+        </div>
+      </div>
+    </section>
+ 
+      <!-- STUDY GROUPS -->
+ 
+          <!-- Main content: one panel visible at a time -->
+    <div class="hub">
+ 
+      <!-- STUDY BUDDIES -->
+      <section id="buddiesPanel" class="hub-panel">
+        <h2>Available Students</h2>
+        <p>Find other students who are open to studying together.</p>
+ 
+        <div id="studyBuddiesList" aria-live="polite">
+          <p>Loading students...</p>
+        </div>
+      </section>
+      <section id="groupsPanel" class="hub-panel" hidden>
+        <h2>Study Groups</h2>
+        <p>Find classmates to study with or start a group for a course.</p>
+ 
+        <div class="group-actions">
+          <input type="search" id="groupSearch" class="group-search"
+                 placeholder="Search by course or group name"
+                 aria-label="Search study groups">
+          <button type="button" id="findStudyGroups">Find Study Groups</button>
+          <button type="button" id="createStudyGroup">Create a Study Group</button>
+        </div>
+ 
+        <h2>My Groups</h2>
+        <div id="myStudyGroups" aria-live="polite">
+          <p>Loading your groups...</p>
+        </div>
+ 
+        <h2>Available Groups</h2>
+        <div id="studyGroupsList" aria-live="polite">
+          <p>Loading groups...</p>
+        </div>
+      </section>
+ 
+      <!-- REQUESTS -->
+      <section id="requestsPanel" class="hub-panel" hidden>
+        <h2>Incoming Requests</h2>
+        <div id="incomingStudyRequests" aria-live="polite">
+          <p>Loading requests...</p>
+        </div>
+ 
+        <h2>Group Invitations</h2>
+        <div id="incomingGroupInvites" aria-live="polite">
+          <p>Loading invitations...</p>
+        </div>
+ 
+        <h2>My Study Buddies</h2>
+        <div id="myStudyBuddies" aria-live="polite">
+          <p>Loading your study buddies...</p>
+        </div>
+ 
+        <h2>My Requests</h2>
+        <div id="outgoingStudyRequests" aria-live="polite">
+          <p>Loading your requests...</p>
+        </div>
+      </section>
+ 
+   <!-- REQUEST A TUTOR -->
+<section id="tutoringPanel" class="hub-panel" hidden>
+  <div class="panel-heading">
+    <span class="panel-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+    <div>
+      <h2>Request a Tutor</h2>
+      <p>Choose your course and a time that works for you.</p>
+    </div>
+  </div>
+ 
+  <p class="hours-note">
+    <i class="fas fa-clock"></i>
+    Tutoring is available Monday through Thursday, 9:00 AM to 5:00 PM.
+  </p>
+ 
+  <form id="tutoringRequestForm" class="tutoring-form" novalidate>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="tutoringStudentId">Student ID number</label>
+        <input type="text" id="tutoringStudentId" name="studentIdNumber"
+               inputmode="numeric" maxlength="12" autocomplete="off"
+               placeholder="e.g. 12345678" required>
+      </div>
+ 
+      <div class="form-field">
+        <label for="tutoringCourse">Course</label>
+        <input type="text" id="tutoringCourse" name="course"
+               maxlength="100" placeholder="e.g. MATH 201" required>
+      </div>
+ 
+      <div class="form-field">
+        <label for="tutoringDate">Preferred start date</label>
+        <input type="date" id="tutoringDate" name="date" required>
+        <small id="tutoringRepeatHint" class="field-hint">
+          Sessions repeat every week on this day.
+        </small>
+      </div>
+ 
+      <div class="form-field">
+        <label for="tutoringTime">Preferred start time</label>
+        <input type="time" id="tutoringTime" name="time"
+               min="09:00" max="16:00" step="1800" required>
+      </div>
+    </div>
+  <div class="form-field">
+            <label for="tutoringDetails">Is there another day you would like to be tutored?</label>
+            <textarea id="tutoringDetails" 
+                      name="details" 
+                      rows="4"
+                      maxlength="1000"
+                      placeholder="Ex: Tuesday at 9:00 AM..."
+                      required></textarea>
+          </div>
+ 
+    <p id="tutoringFormMessage" class="form-message" role="alert"></p>
+ 
+    <button type="submit" id="submitTutoringRequest" class="primary-button">
+      <i class="fas fa-paper-plane"></i> Submit Request
+    </button>
+  </form>
+ 
+  <div class="requests-heading">
+    <h3>My Tutoring Requests</h3>
+  </div>
+  <div id="tutoringRequestsList" class="tutoring-list" aria-live="polite">
+    <p>Loading your tutoring requests...</p>
+  </div>
+</section>
+ 
+ 
+ 
+      <!-- FACULTY VIEW -->
+      <section id="facultyPanel" class="hub-panel" hidden>
+        <button type="button" id="openTutoringRequests"
+                class="primary-button faculty-requests-button"
+                aria-expanded="true" aria-controls="facultyRequestsBody">
+          <i class="fas fa-clipboard-check"></i> Tutoring Requests
+          <span id="facultyRequestsBadge" class="tab-badge" hidden></span>
+          <i class="fas fa-chevron-down toggle-chevron"></i>
+        </button>
+ 
+        <div id="facultyRequestsBody" class="faculty-requests-body">
+          <p class="requests-help">
+            Accept a request with a confirmed time and tutor, or decline it
+            with a message for the student.
+          </p>
+          <div id="adminTutoringList" aria-live="polite">
+            <p>Loading tutoring requests...</p>
+          </div>
+        </div>
+ 
+        <h2>Tutoring Sessions</h2>
+        <p>Every tutoring request you have accepted or declined.</p>
+ 
+        <select id="adminSessionFilter" class="faculty-search"
+                aria-label="Filter tutoring sessions by status">
+          <option value="all">All sessions</option>
+          <option value="accepted">Accepted</option>
+          <option value="declined">Declined</option>
+        </select>
+        <p id="adminSessionsCount" class="faculty-count"></p>
+ 
+        <div class="table-wrap">
+          <table class="faculty-table">
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Course</th>
+                <th scope="col">Requested</th>
+                <th scope="col">Status</th>
+                <th scope="col">Confirmed time</th>
+                <th scope="col">Tutor</th>
+                <th scope="col">Message to student</th>
+              </tr>
+            </thead>
+            <tbody id="adminSessionsBody">
+              <tr><td colspan="8">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+ 
+        <h2>All Students</h2>
+        <p>Every registered user.</p>
+ 
+        <input type="search" id="facultySearch" class="faculty-search"
+               placeholder="Search by name, year, major, or sport"
+               aria-label="Search students">
+        <p id="facultyStudentCount" class="faculty-count"></p>
+ 
+        <div class="table-wrap">
+          <table class="faculty-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Year</th>
+                <th scope="col">Major</th>
+                <th scope="col">Sport</th>
+                <th scope="col">Open to buddies</th>
+              </tr>
+            </thead>
+            <tbody id="facultyStudentsBody">
+              <tr><td colspan="5">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+ 
+        <h2>All Study Groups</h2>
+        <p id="facultyGroupCount" class="faculty-count"></p>
+ 
+        <div class="table-wrap">
+          <table class="faculty-table">
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Course</th>
+                <th scope="col">Meets</th>
+                <th scope="col">Members</th>
+                <th scope="col">Created by</th>
+                <th scope="col">Who's in it</th>
+              </tr>
+            </thead>
+            <tbody id="facultyGroupsBody">
+              <tr><td colspan="6">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+ 
+    </div>
+  </main>
+ 
+  <!-- ===== Modals (outside <main>) ===== -->
+ 
+  <!-- Invite to group modal -->
+  <div id="inviteGroupModal" class="request-modal" hidden>
+    <div class="request-modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="inviteGroupTitle">
+      <h3 id="inviteGroupTitle">Invite Students</h3>
+      <p id="inviteGroupName" class="invite-group-name"></p>
+      <p id="inviteSpots" class="invite-meta"></p>
+ 
+      <div id="inviteCandidates" class="invite-list">
+        <p>Loading students...</p>
+      </div>
+ 
+      <p id="inviteGroupError" class="form-message" role="alert"></p>
+ 
+      <div class="request-modal-buttons">
+        <button type="button" id="cancelInviteGroup">Not now</button>
+        <button type="button" id="sendGroupInvites" class="primary-button" disabled>
+          Send Invites
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Create study group modal -->
+  <div id="createGroupModal" class="request-modal" hidden>
+    <div class="request-modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="createGroupTitle">
+      <h3 id="createGroupTitle">Create a Study Group</h3>
+ 
+      <form id="createGroupForm" class="tutoring-form">
+        <div class="form-field">
+          <label for="groupName">Group name</label>
+          <input type="text" id="groupName" maxlength="60"
+                 placeholder="e.g. Calc II Crew" required>
+        </div>
+ 
+        <div class="form-field">
+          <label for="groupCourse">Course</label>
+          <input type="text" id="groupCourse" maxlength="40"
+                 placeholder="e.g. MATH 201" required>
+        </div>
+ 
+        <div class="form-field">
+          <label for="groupDescription">Description</label>
+          <textarea id="groupDescription" rows="3" maxlength="300"
+                    placeholder="What will you study? When do you meet?"></textarea>
+        </div>
+ 
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="groupMax">Max members</label>
+            <input type="number" id="groupMax" min="2" max="12" value="6" required>
+          </div>
+ 
+          <div class="form-field">
+            <label for="groupMeeting">Meets</label>
+            <select id="groupMeeting" required>
+              <option value="in-person">In person</option>
+              <option value="online">Online</option>
+              <option value="either">Either</option>
+            </select>
+          </div>
+        </div>
+ 
+        <p id="createGroupError" class="form-message" role="alert"></p>
+ 
+        <div class="request-modal-buttons">
+          <button type="button" id="cancelCreateGroup">Cancel</button>
+          <button type="submit" id="submitCreateGroup" class="primary-button">
+            Create Group
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+ 
+  <!-- Study request modal -->
+  <div id="studyRequestModal" class="request-modal" hidden>
+    <div class="request-modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="studyRequestTitle">
+      <h3 id="studyRequestTitle">Request to Study</h3>
+ 
+      <p id="requestRecipientName"></p>
+ 
+      <form id="studyRequestForm">
+        <label for="studyRequestMessage">Your message</label>
+ 
+        <textarea
+          id="studyRequestMessage"
+          rows="4"
+          placeholder="Hi! Would you like to study together?"
+          required
+        ></textarea>
+ 
+        <p id="studyRequestError" role="alert"></p>
+ 
+        <div class="request-modal-buttons">
+          <button type="button" id="cancelStudyRequest">Cancel</button>
+          <button type="submit" id="sendStudyRequest">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+ 
+  <!-- Chatbox -->
+  <div id="chatModal" class="chat-modal" hidden>
+    <section class="chat-window" role="dialog" aria-modal="true"
+             aria-label="Study Buddy Chat">
+ 
+      <header class="chat-header">
+        <div>
+          <h2 id="chatPartnerName">Study Buddy</h2>
+          <p id="chatSubtitle">Chat with your study partner</p>
+        </div>
+ 
+        <button type="button" id="closeChat"
+                class="chat-close-button" aria-label="Close chat">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+ 
+      <div id="chatMessages" class="chat-messages"
+           aria-live="polite" aria-label="Chat messages">
+        <p>Loading messages...</p>
+      </div>
+ 
+      <p id="chatError" class="chat-error" role="alert"></p>
+ 
+      <form id="chatForm" class="chat-form">
+        <input
+          type="text"
+          id="chatMessageInput"
+          placeholder="Type a message..."
+          maxlength="2000"
+          autocomplete="off"
+          aria-label="Your message"
+        >
+ 
+        <button type="submit" id="sendChatMessage" aria-label="Send message">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </section>
+  </div>
+ 
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
+ 

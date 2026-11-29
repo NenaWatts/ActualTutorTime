@@ -1,0 +1,774 @@
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f5f6fa;
+    color: #222;
+}
+
+body.no-scroll { overflow: hidden; }
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #14284b;
+    outline-offset: 2px;
+}
+
+/* ===== Header + top navigation ===== */
+.dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px clamp(16px, 4vw, 32px);
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.dashboard-nav {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    overflow-x: auto;
+}
+
+.hub-tab {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hub-tab:hover:not(.active) { background: #f1f2f6; }
+
+.hub-tab.active {
+    background: #14284b;
+    border-color: #14284b;
+    color: white;
+}
+
+/* ===== Page layout ===== */
+.dashboard-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: grid;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .dashboard-layout { grid-template-columns: 320px 1fr; }
+    .profile-card { position: sticky; top: 90px; }
+}
+
+/* ===== Profile card ===== */
+.profile-card {
+    width: 100%;
+    margin: 0;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.profile-image { margin-bottom: 15px; }
+
+.profile-image img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ccc;
+}
+
+.profile-info h2 { margin: 10px 0 5px; font-size: 24px; }
+
+.sport { margin-top: 0; font-weight: bold; color: #666; }
+
+.profile-details { text-align: left; margin-top: 20px; }
+.profile-details p { margin: 10px 0; }
+.profile-details i { width: 25px; margin-right: 5px; }
+
+.profile-courses { margin-top: 20px; text-align: left; }
+.profile-courses h3 { margin-bottom: 5px; }
+
+.profile-bio {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #555;
+}
+
+.study-buddy-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #e6f4ea;
+    color: #217346;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== Content panels ===== */
+.hub-panel {
+    padding: 24px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hub-panel h2 { margin: 0 0 6px; font-size: 20px; }
+
+.hub-panel h2:not(:first-child) {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.hub-panel > p { margin: 0 0 16px; color: #666; }
+
+/* ===== Available students (grid of cards) ===== */
+#studyBuddiesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    min-height: 3rem;
+}
+
+#studyBuddiesList .study-buddy-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+#studyBuddiesList .study-buddy-info h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #333;
+}
+
+#studyBuddiesList .study-buddy-info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666;
+}
+
+#studyBuddiesList .request-study-button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7d001d;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#studyBuddiesList .request-study-button:hover { background-color: #5c0015; }
+
+/* ===== Study groups ===== */
+.group-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#findStudyGroups, #createStudyGroup {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#findStudyGroups  { background: #7d001d; color: white; border: none; }
+#createStudyGroup { background: white; color: #7d001d; border: 1px solid #7d001d; }
+
+#studyGroupsList,
+#incomingStudyRequests,
+#outgoingStudyRequests { min-height: 3rem; }
+
+/* ===== Request cards ===== */
+.study-request-card {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.study-request-card h4 { margin: 0 0 8px; color: #7d001d; }
+.study-request-card p  { margin: 6px 0; overflow-wrap: anywhere; }
+
+/* ===== Tutoring request form ===== */
+.tutoring-form { display: grid; gap: 16px; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-weight: 600; font-size: 14px; }
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+}
+
+.form-field textarea { resize: vertical; }
+
+.field-hint { font-size: 13px; color: #666; }
+
+.form-message { margin: 0; min-height: 1.2em; font-size: 14px; color: #b00020; }
+.form-message.success { color: #217346; }
+
+.primary-button {
+    justify-self: start;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #7d001d;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button:hover { background: #5c0015; }
+.primary-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Study request modal ===== */
+.request-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.request-modal-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.request-modal-content h3 { margin-top: 0; }
+
+#studyRequestForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#studyRequestMessage {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+    font: inherit;
+}
+
+.request-modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.request-modal-buttons button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#sendStudyRequest { background: #7d001d; color: white; }
+#studyRequestError { color: #b00020; font-size: 14px; }
+
+/* ===== Chat ===== */
+.chat-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 440px;
+    height: min(600px, 85vh);
+    height: min(600px, 85dvh);
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: #14213d;
+    color: white;
+}
+
+.chat-header h2 { margin: 0; font-size: 18px; }
+.chat-header p  { margin: 5px 0 0; font-size: 12px; opacity: 0.85; }
+
+.chat-close-button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f5f6fa;
+}
+
+.chat-message {
+    max-width: 82%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.chat-message p { margin: 0; white-space: pre-wrap; }
+.chat-message .chat-sender { margin-bottom: 4px; font-size: 11px; font-weight: bold; }
+.chat-message .chat-time   { margin-top: 5px; font-size: 10px; opacity: 0.7; }
+
+.chat-message.sent     { align-self: flex-end;   background: #14213d; color: white; }
+.chat-message.received { align-self: flex-start; background: #e5e7eb; color: #222; }
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #ddd;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+.chat-form button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #14213d;
+    color: white;
+    cursor: pointer;
+}
+
+.chat-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.chat-error {
+    margin: 0;
+    padding: 0 12px;
+    color: #b00020;
+    font-size: 13px;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(12px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.request-modal, .chat-modal { animation: fadeIn .2s ease-out; }
+.request-modal-content, .chat-window { animation: popIn .2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .request-modal, .chat-modal,
+    .request-modal-content, .chat-window { animation: none; }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 640px) {
+    .dashboard-header { flex-wrap: wrap; gap: 12px; }
+    .dashboard-nav { width: 100%; margin-left: 0; }
+}
+
+
+/* ===== Group invites ===== */
+.group-card button { justify-self: start; }
+
+.invite-group-name { margin: 0; font-weight: 600; }
+.invite-meta { margin: 4px 0 0; font-size: 14px; color: #666; }
+
+.invite-list {
+    display: grid;
+    gap: 8px;
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 14px 0;
+}
+
+.invite-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.invite-option:hover { background: #f5f6fa; }
+.invite-option input { width: 18px; height: 18px; }
+
+
+/* ===== Full-width layout when the Faculty view is open ===== */
+.dashboard-layout.wide { max-width: 1400px; }
+
+@media (min-width: 900px) {
+    .dashboard-layout.wide { grid-template-columns: 1fr; }
+}
+
+.dashboard-layout.wide .profile-card { display: none; }
+
+/* ===== Faculty tables ===== */
+.faculty-search {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.hub-panel > .faculty-count { margin: 8px 0 0; font-size: 14px; color: #666; }
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.faculty-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.faculty-table th,
+.faculty-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;      /* keep short values on one line */
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.faculty-table th {
+    background: #14284b;
+    color: #fff;
+    font-weight: 600;
+}
+
+.faculty-table tbody tr:nth-child(even) { background: #f9fafc; }
+.faculty-table tbody tr:hover { background: #eef2fa; }
+.faculty-table tbody tr:last-child td { border-bottom: none; }
+
+/* Long text (like a list of member names) wraps at spaces */
+.faculty-table td.wrap { white-space: normal; min-width: 220px; }
+
+.pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.pill.yes { background: #e6f4ea; color: #217346; }
+.pill.no  { background: #eceef3; color: #555; }
+
+/* ===== Faculty accounts only see the Faculty view ===== */
+.faculty-mode .hub-tab[data-tab]:not([data-tab="faculty"]) { display: none; }
+.faculty-mode .profile-card { display: none; }
+
+/* ===== Request a Tutor ===== */
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.panel-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #14284b;
+    color: #fff;
+    font-size: 20px;
+}
+
+.panel-heading h2 { margin: 0 0 2px; font-size: 22px; }
+.panel-heading p  { margin: 0; color: #666; font-size: 14px; }
+
+.hub-panel > .hours-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    background: #eef2fa;
+    border-left: 4px solid #14284b;
+    border-radius: 8px;
+    color: #14284b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#tutoringRequestForm {
+    padding: 20px;
+    background: #f8f9fc;
+    border: 1px solid #e6eaf3;
+    border-radius: 12px;
+}
+
+#tutoringRequestForm .primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.requests-heading {
+    margin: 28px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.requests-heading h3 { margin: 0; font-size: 18px; }
+
+.tutoring-list { display: grid; gap: 12px; }
+
+.tutoring-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-left: 4px solid #14284b;
+    border-radius: 10px;
+}
+
+.tutoring-card p { margin: 0; }
+.tutoring-course { font-size: 16px; font-weight: 700; color: #14284b; }
+.tutoring-when   { margin-top: 4px !important; font-size: 14px; color: #666; }
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eceef3;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.status-pill.pending   { background: #fff4d6; color: #8a5a00; }
+.status-pill.confirmed,
+.status-pill.approved,
+.status-pill.accepted  { background: #e6f4ea; color: #217346; }
+.status-pill.declined  { background: #fdecee; color: #b00020; }
+
+#profileImage { object-fit: cover; }
+.study-buddy-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  object-fit: cover; margin-right: 12px;
+}
+
+.profile-photo-tap { position: relative; display: inline-block; cursor: pointer; }
+.profile-photo-tap img { display: block; object-fit: cover; }
+.photo-edit-badge {
+  position: absolute; right: 4px; bottom: 4px;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #14213d; color: #fff; font-size: 14px;
+  border: 2px solid #fff;
+}
+.profile-photo-tap:hover .photo-edit-badge { opacity: 0.85; }
+.photo-message { font-size: 0.85rem; margin: 6px 0 0; }
+
+#chatSubtitle { overflow-wrap: anywhere; }
+
+
+/* ===== Tab badge (pending counts) ===== */
+.tab-badge {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #b00020;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ===== Faculty: Tutoring Requests button + list ===== */
+.faculty-requests-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    font-size: 17px;
+    text-align: left;
+}
+
+.faculty-requests-button .tab-badge { background: #fff; color: #7d001d; }
+
+.faculty-requests-button .toggle-chevron {
+    margin-left: auto;
+    transition: transform 0.2s;
+}
+
+.faculty-requests-button[aria-expanded="false"] .toggle-chevron {
+    transform: rotate(-90deg);
+}
+
+.faculty-requests-body { margin-bottom: 8px; }
+.requests-help { margin: 0 0 14px; color: #666; }
+#adminTutoringList { display: grid; gap: 14px; }
+
+/* ===== Faculty: request card (accept / decline sections) ===== */
+.admin-tutoring-card { display: block; }
+
+.admin-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-tutoring-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+@media (min-width: 800px) {
+    .admin-tutoring-controls { grid-template-columns: 3fr 2fr; }
+}
+
+.admin-action {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #f8f9fc;
+    border: 1px solid #e6eaf3;
+    border-radius: 10px;
+}
+
+.admin-action h4 { margin: 0; font-size: 15px; color: #14284b; }
+.admin-hint { margin: 0; font-size: 13px; color: #666; }
+
+.admin-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.admin-action .primary-button,
+.admin-action .decline-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.admin-action-decline textarea { min-height: 90px; }
+
+.decline-button {
+    padding: 12px 22px;
+    border: 1px solid #b00020;
+    border-radius: 8px;
+    background: #fff;
+    color: #b00020;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.decline-button:hover { background: #fdecee; }
+.decline-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.admin-tutoring-card > .form-message { margin-top: 12px; }

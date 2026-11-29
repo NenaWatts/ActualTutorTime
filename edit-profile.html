@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/edit-profile.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <title>Edit Profile - Tutor Time</title>
+</head>
+<body>
+    <header>
+        <h1>Tutor Time</h1>
+    </header>
+
+    <main class="edit-profile-container">
+        <h2>Edit Profile</h2>
+
+        <form id="editProfileForm">
+            <p id="editProfileMessage" aria-live="polite"></p>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+
+            <label for="sport">Sport</label>
+            <input type="text" id="sport" required>
+
+            <label for="year">Year</label>
+            <select id="year" required>
+                <option value="">Select your year</option>
+                <option value="Freshman">Freshman</option>
+                <option value="Sophomore">Sophomore</option>
+                <option value="Junior">Junior</option>
+                <option value="Senior">Senior</option>
+                <option value="Graduate Student">Graduate Student</option>
+            </select>
+
+            <label for="major">Major</label>
+            <input type="text" id="major" required>
+
+            <label for="studyBuddyChoice">Open to Study Buddies?</label>
+            <select id="studyBuddyChoice" required>
+                <option value="">Choose an option</option>
+                <option value="yes">Yes, I'm open to study buddies</option>
+                <option value="no">No, I'm not looking for study buddies</option>
+            </select>
+
+          <div class="photo-section">
+            <label for="profilePhoto" class="photo-drop" id="photoDrop" tabindex="0">
+            <hidden: img id="photoPreview" src="profile.jpg" alt="Profile picture preview"
+                    width="120" height="120">
+            <span class="photo-hint">Click, drag a picture here, or paste one</span>
+        </label>
+
+  <input type="file" id="profilePhoto" accept="image/*" hidden>
+
+  <div class="photo-buttons">
+    <label for="profilePhoto" class="upload-photo-button">Choose from computer</label>
+    <button type="button" id="removePhoto">Remove photo</button>
+  </div>
+</div>
+            <a href="dashboard.html">Cancel and return to dashboard</a>
+        </form>
+    </main>
+
+    <script type="module" src="js/edit-profile.js"></script>
+</body>
+</html>

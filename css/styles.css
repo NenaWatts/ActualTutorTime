@@ -1,0 +1,88 @@
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+form label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+form input,
+form select {
+    padding: 8px;
+    margin-bottom: 10px;
+}
+#studyBuddiesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.study-buddy-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 220px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.07);
+}
+
+.study-buddy-info {
+    width: 100%;
+}
+
+.study-buddy-info h4 {
+    margin: 0 0 10px;
+    color: #333333;
+    font-size: 18px;
+}
+
+.study-buddy-info p {
+    margin: 0;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.request-study-button {
+    width: 100%;
+    padding: 11px 8px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ce1126;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.request-study-button:hover {
+    background-color: #a50d1e;
+}
+
+.request-study-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    #studyBuddiesList {
+        grid-template-columns: 1fr;
+    }
+
+    .study-buddy-card {
+        width: 100%;
+    }
+}

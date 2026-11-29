@@ -1,0 +1,113 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #7d001d;
+    color: white;
+    padding: 20px 30px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.edit-profile-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.edit-profile-container h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+button {
+    margin-top: 12px;
+    padding: 12px;
+    background: #7d001d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c0015;
+}
+
+form a {
+    margin-top: 8px;
+    color: #7d001d;
+}
+
+.profile-photo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.profile-preview {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #14213d;
+}
+
+.upload-photo-button {
+    background-color: #14213d;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.upload-photo-button:hover {
+    background-color: #263d68;
+}
+
+#removePhoto {
+    cursor: pointer;
+}
+
+.photo-section { display: grid; justify-items: center; gap: 12px; margin: 16px 0; }
+
+.photo-drop {
+  display: grid; justify-items: center; gap: 8px;
+  padding: 16px; border: 2px dashed #bbb; border-radius: 12px;
+  cursor: pointer; text-align: center;
+}
+.photo-drop:hover, .photo-drop:focus-visible, .photo-drop.dragging {
+  border-color: #14213d; background: rgba(0, 0, 0, 0.04);
+}
+.photo-drop img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.photo-hint { font-size: 0.9rem; color: #555; }
+
+.photo-buttons { display: flex; gap: 10px; align-items: center; }
+.upload-photo-button {
+  padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  background: #14213d; color: #fff; font-weight: 600;
+}
