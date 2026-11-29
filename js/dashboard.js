@@ -2188,6 +2188,16 @@ async function checkIsFaculty(user) {
     }
 }
 
+async function checkIsPendingStaff(user) {
+    try {
+        const snap = await getDoc(doc(db, "staffRequests", user.uid));
+        return snap.exists();
+    } catch (error) {
+        console.error("Could not check staff request:", error);
+        return false;
+    }
+}
+
 function addCell(row, text, className) {
     const cell = document.createElement("td");
     cell.textContent = text;
@@ -2448,6 +2458,11 @@ onAuthStateChanged(auth, async (user) => {
             if (ownSnap?.exists()) setProfileAvatar(ownSnap.data().photoURL);
 
             await loadFacultyView();
+            return;
+        }
+           // Signed up as staff but not approved yet: send to the waiting page.
+        if (await checkIsPendingStaff(user)) {
+            window.location.replace("staff-pending.html");
             return;
         }
 

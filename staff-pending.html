@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Pending - Tutor Time</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tutor Time</h1>
+        <p>Academic Support for Ole Miss Student-Athletes</p>
+    </header>
+
+    <main>
+        <h2>Your Account Is Awaiting Approval</h2>
+
+        <p>Thanks for signing up, <span id="staffName">staff member</span>. A Tutor Time administrator still needs to approve your staff access.</p>
+
+        <p>Once you are approved, you will be able to view and manage tutoring requests.</p>
+
+        <p id="statusMessage" role="status"></p>
+
+        <button type="button" id="checkAgain">Check Again</button>
+        <button type="button" id="logoutBtn">Log Out</button>
+    </main>
+
+    <script type="module" src="js/staff-pending.js"></script>
+</body>
+</html>

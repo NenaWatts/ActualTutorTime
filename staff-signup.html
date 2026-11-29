@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Sign Up - Tutor Time</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Tutor Time</h1>
+        <p>Academic Support for Ole Miss Student-Athletes</p>
+    </header>
+
+    <main>
+        <h2>Staff Sign Up</h2>
+
+        <form id="staffSignupForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Ole Miss Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+            <button type="submit">Create Staff Account</button>
+        </form>
+
+        <p>Already have an account? <a href="staff-login.html">Staff Login</a></p>
+        <p>Student? <a href="student-signup.html">Student Sign Up</a></p>
+    </main>
+
+    <script type="module" src="js/staff-signup.js"></script>
+</body>
+</html>
