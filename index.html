@@ -1,49 +1,380 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Tutor Time</title>
-
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tutor Time helps Ole Miss student-athletes request weekly tutoring and find study buddies and study groups.">
+  <title>Tutor Time</title>
+ 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+ 
+  <style>
+    :root {
+      --navy: #14284b;
+      --navy-deep: #0f1f3a;
+      --cardinal: #7d001d;
+      --cardinal-deep: #5c0015;
+      --page: #f5f6fa;
+      --paper: #ffffff;
+      --line: #dde1ec;
+      --muted: #566074;
+      --tint: #e4e9f5;
+ 
+      --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+      --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+ 
+    *, *::before, *::after { box-sizing: border-box; }
+ 
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--navy);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      border-top: 6px solid var(--cardinal);
+    }
+ 
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+    }
+ 
+    /* ---------- Top bar ---------- */
+    .topbar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 24px 0;
+    }
+ 
+    .wordmark {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+    }
+ 
+    /* ---------- Page layout ---------- */
+    .landing {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+      display: grid;
+      gap: 32px;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "panel"
+        "board";
+      align-content: start;
+    }
+ 
+    @media (min-width: 960px) {
+      .landing {
+        grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+        grid-template-areas:
+          "intro panel"
+          "board panel";
+        column-gap: 72px;
+        row-gap: 40px;
+        padding-top: 56px;
+      }
+    }
+ 
+    .intro { grid-area: intro; }
+    .panel { grid-area: panel; align-self: start; }
+    .board { grid-area: board; }
+ 
+    /* ---------- Intro ---------- */
+    h1 {
+      margin: 0 0 18px;
+      max-width: 14ch;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6.2vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+ 
+    .lead {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 1.1875rem;
+      color: var(--muted);
+    }
+ 
+    /* ---------- Weekly schedule board ---------- */
+    .board { margin: 0; }
+ 
+    .board-grid {
+      display: grid;
+      grid-template-columns: 56px repeat(4, minmax(0, 1fr));
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+ 
+    .board-grid > * { min-width: 0; }
+ 
+    .day {
+      padding: 9px 8px;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+ 
+    .corner { background: var(--navy); }
+ 
+    .time {
+      padding: 7px 8px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: right;
+    }
+ 
+    .cell {
+      position: relative;
+      display: block;
+      height: 34px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+ 
+    .slot {
+      position: absolute;
+      inset: 3px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+ 
+    .slot-tutoring { background: var(--cardinal); color: #fff; }
+    .slot-group    { background: var(--tint); color: var(--navy); }
+    .slot-buddy    { border: 2px solid var(--navy); color: var(--navy); }
+ 
+    .board figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+ 
+    /* ---------- Action panel ---------- */
+    .panel-box {
+      padding: 32px 28px 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+ 
+    .panel h2 {
+      margin: 0 0 6px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+ 
+    .panel-intro { margin: 0 0 24px; color: var(--muted); }
+ 
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+ 
+    .btn-primary { background: var(--cardinal); color: #fff; }
+    .btn-primary:hover { background: var(--cardinal-deep); }
+ 
+    .btn-secondary {
+      background: var(--paper);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .btn-secondary:hover { background: var(--navy); color: #fff; }
+ 
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+ 
+    .hint {
+      margin: 8px 0 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+ 
+    .hint:last-of-type { margin-bottom: 0; }
+ 
+    .login-line {
+      margin: 24px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+ 
+    .login-line a {
+      color: var(--cardinal);
+      font-weight: 700;
+    }
+ 
+    /* ---------- Footer ---------- */
+    footer {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+ 
+    /* ---------- Small screens ---------- */
+    @media (max-width: 520px) {
+      .landing { padding-left: 16px; padding-right: 16px; }
+      .topbar, footer { padding-left: 16px; padding-right: 16px; }
+      .panel-box { padding: 26px 20px 22px; }
+      .board-grid { grid-template-columns: 46px repeat(4, minmax(0, 1fr)); }
+      .slot { padding: 0 5px; font-size: 0.7rem; }
+      .day { font-size: 0.8rem; padding: 8px 2px; }
+    }
+ 
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
 </head>
-
+ 
 <body>
-    <header>
-        <h1>Tutor Time</h1>
-        <p>Academic Support for Ole Miss Student-Athletes</p>
-    </header>
-
-    <main>
-        <h2>Welcome to Tutor Time</h2>
-
-        <div class="role-card">
-            <h3>Student</h3>
-            <button type="button"
-                onclick="window.location.href='student-signup.html'">
-                Student Sign Up
-            </button>
-
-            <button type="button"
-                onclick="window.location.href='student-login.html'">
-                Student Login
-            </button>
-        </div>
-
-        <div class="role-card">
-            <h3>Faculty</h3>
-            <button type="button"
-                onclick="window.location.href='faculty-signup.html'">
-                Faculty Sign Up
-            </button>
-
-            <button type="button"
-                onclick="window.location.href='faculty-login.html'">
-                Faculty Login
-            </button>
-        </div>
-    </main>
+  <header class="topbar">
+    <p class="wordmark">Tutor Time</p>
+  </header>
+ 
+  <main class="landing">
+ 
+    <section class="intro">
+      <h1>Find a tutor. Find a study partner.</h1>
+      <p class="lead">
+        Tutor Time helps Ole Miss student-athletes connect with one another. 
+      </p>
+    </section>
+ 
+    <!-- Student sign up comes first, Staff sits under it -->
+    <section class="panel" aria-labelledby="startTitle">
+      <div class="panel-box">
+        <h2 id="startTitle">Get started</h2>
+        <p class="panel-intro">Create your account with your Ole Miss email.</p>
+ 
+        <a class="btn btn-primary" href="student-signup.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M19 8v6M22 11h-6"/>
+          </svg>
+          Student sign up
+        </a>
+        <p class="hint">Use your Ole Miss email.</p>
+ 
+        <a class="btn btn-secondary" href="staff-signup.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="13" rx="2"/>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            <path d="M3 13h18"/>
+          </svg>
+          Staff
+        </a>
+        <p class="hint">For faculty and staff.</p>
+ 
+        <p class="login-line">
+          Already have a student account? <a href="student-login.html">Log in</a>
+        </p>
+      </div>
+    </section>
+ 
+    <!-- A sample week: the same slot repeats every week -->
+    <figure class="board">
+      <div class="board-grid" role="img"
+           aria-label="Sample week from Monday to Thursday, 9 AM to 5 PM, showing a tutoring session on Tuesday at 2 PM, a study group on Monday at 11 AM, and a study buddy session on Wednesday at 10 AM.">
+ 
+        <span class="corner" aria-hidden="true"></span>
+        <span class="day" aria-hidden="true">Mon</span>
+        <span class="day" aria-hidden="true">Tue</span>
+        <span class="day" aria-hidden="true">Wed</span>
+        <span class="day" aria-hidden="true">Thu</span>
+ 
+        <span class="time" aria-hidden="true">9 AM</span>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">10 AM</span>
+        <i class="cell"></i><i class="cell"></i>
+        <i class="cell"><b class="slot slot-buddy">Study buddy</b></i>
+        <i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">11 AM</span>
+        <i class="cell"><b class="slot slot-group">Study group</b></i>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">12 PM</span>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">1 PM</span>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">2 PM</span>
+        <i class="cell"></i>
+        <i class="cell"><b class="slot slot-tutoring">Tutoring</b></i>
+        <i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">3 PM</span>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+ 
+        <span class="time" aria-hidden="true">4 PM</span>
+        <i class="cell"></i><i class="cell"></i><i class="cell"></i><i class="cell"></i>
+      </div>
+ 
+      <figcaption>
+        Connect with Athletes that are looking to Study and learn together. Tutor Time helps Ole Miss student-athletes request weekly tutoring, connect with study buddies, and start study groups for their courses.
+      </figcaption>
+    </figure>
+ 
+  </main>
+ 
+  <footer>
+    Tutor Time. Academic support for Ole Miss student-athletes.
+  </footer>
 </body>
 </html>
+ 
